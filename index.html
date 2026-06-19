@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.2, user-scalable=yes">
+    <title>mk体育 · 简明指南与访问提醒</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f9fc;
+            color: #1e2b3c;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 主容器自适应宽度 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* ---------- HERO 区 ---------- */
+        .hero {
+            background: linear-gradient(125deg, #0c2e3f 0%, #1a5c6b 75%, #258f8a 100%);
+            color: #eaf7fa;
+            padding: 3.8rem 0 4.5rem;
+            border-radius: 0 0 3.2rem 3.2rem;
+            margin-bottom: 0.6rem;
+            box-shadow: 0 12px 28px rgba(14, 65, 70, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(72, 205, 190, 0.20) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.7rem;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem 0.8rem;
+        }
+        .hero h1 span {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(2px);
+            padding: 0 0.75rem 0.2rem 0.75rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #b6e8e3;
+            line-height: 2.2;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 1.2rem 0 0.4rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+        .hero .tagline {
+            display: inline-block;
+            background: #1e7b7a;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #d5f0ed;
+            margin-top: 0.6rem;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        /* ---------- 网格卡片 (优势 / 说明) ---------- */
+        .section {
+            margin: 3rem 0;
+        }
+        .section-title {
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: #144a52;
+            margin-bottom: 1.6rem;
+            letter-spacing: -0.02em;
+            border-left: 6px solid #2b9c94;
+            padding-left: 1.2rem;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 1.4rem 1.6rem;
+            box-shadow: 0 4px 12px rgba(0, 40, 45, 0.06);
+            border: 1px solid #ddeef2;
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(22, 100, 100, 0.08);
+            border-color: #87cdc6;
+        }
+        .card-icon {
+            font-size: 1.9rem;
+            margin-bottom: 0.6rem;
+            color: #1b7a78;
+            font-weight: 300;
+            line-height: 1;
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0a3f44;
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: #2f4858;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        /* ---------- 引导区 / 访问提醒 ---------- */
+        .reminder-box {
+            background: #d9f0ed;
+            border-radius: 2.2rem;
+            padding: 2.2rem 2.4rem;
+            margin: 2.8rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.8rem;
+            border: 1px solid #a6d5cf;
+        }
+        .reminder-text {
+            flex: 2 1 280px;
+        }
+        .reminder-text p {
+            font-size: 1.05rem;
+            color: #0d3f42;
+            font-weight: 450;
+        }
+        .reminder-text p strong {
+            color: #135e5b;
+            font-weight: 600;
+        }
+        .reminder-link {
+            flex: 0 1 auto;
+            background: #0e4e50;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+            border: 1px solid #2fa096;
+            white-space: nowrap;
+            font-size: 1rem;
+        }
+        .reminder-link:hover {
+            background: #1b6d6b;
+            transform: scale(1.02);
+            text-decoration: none;
+        }
+
+        /* ---------- FAQ 摘要 (折叠风格) ---------- */
+        .faq-summary {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 2px 12px rgba(0, 30, 30, 0.04);
+        }
+        .faq-item {
+            border-bottom: 1px solid #dce8ec;
+            padding: 0.9rem 0;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q {
+            font-weight: 600;
+            color: #10454b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: default;
+        }
+        .faq-q::after {
+            content: "▾";
+            font-size: 0.9rem;
+            color: #449b92;
+            margin-left: 1rem;
+        }
+        .faq-a {
+            margin-top: 0.3rem;
+            color: #385a64;
+            font-size: 0.93rem;
+            padding-right: 1rem;
+        }
+
+        /* ---------- 底部 ---------- */
+        .footer-links {
+            margin: 3.4rem 0 1.5rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid #bcd7db;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2.6rem;
+            font-size: 0.9rem;
+        }
+        .footer-links a {
+            color: #266e6d;
+            text-decoration: none;
+            border-bottom: 1px dotted transparent;
+            transition: border 0.15s;
+        }
+        .footer-links a:hover {
+            border-bottom-color: #2d8f8a;
+            color: #0b4d4b;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5a7b7c;
+            margin: 2rem 0 0.8rem;
+        }
+
+        /* ---------- 移动端细调 ---------- */
+        @media (max-width: 640px) {
+            .container { padding: 0 1.2rem; }
+            .hero { padding: 2.8rem 0 3.2rem; border-radius: 0 0 2rem 2rem; }
+            .hero h1 { font-size: 1.9rem; }
+            .hero h1 span { font-size: 1rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 1.4rem; }
+            .reminder-box { padding: 1.6rem 1.5rem; flex-direction: column; align-items: stretch; text-align: center; }
+            .reminder-link { white-space: normal; text-align: center; padding: 0.7rem 1.2rem; }
+            .faq-summary { padding: 1.2rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <h1>
+            mk体育
+            <span>简明指南</span>
+        </h1>
+        <p>浏览前了解平台结构、内容分区与访问习惯，能更高效地获取所需运动资讯。本页汇总关键提醒与常见要点，帮助新用户快速建立使用轮廓。</p>
+        <div class="tagline">⚡ 信息密度 · 实用备忘</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 优势卡片区：特点场景 -->
+    <div class="section">
+        <div class="section-title">核心模块速览</div>
+        <div class="grid-cards">
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>赛事聚合</h3>
+                <p>多联赛数据看板，比分、赛程、积分简练陈列，减少跳转步骤。涵盖足球、篮球及主流项目。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧭</div>
+                <h3>导航逻辑</h3>
+                <p>顶部菜单按运动大类与时效（进行中/即将开始）分组，侧栏提供深度筛选，适合不同关注习惯。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📱</div>
+                <h3>响应视图</h3>
+                <p>移动端采用卡片纵向流与可折叠面板，关键操作按钮保持在拇指热区，适配通勤或碎片时间使用。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <h3>隐私提醒</h3>
+                <p>建议使用私人网络环境，定期清除浏览器缓存，不将账号信息保存在公用设备中。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 说明区 + 访问提醒 (融合引导) -->
+    <div class="reminder-box">
+        <div class="reminder-text">
+            <p><strong>访问提示：</strong> 域名指向稳定，但部分网络环境下可能遇到延迟。如页面加载异常，可尝试刷新或切换网络。建议将 <strong>mk体育</strong> 添加至书签，避免误入仿冒站点。</p>
+        </div>
+        <a href="https://site-cn-mk.com" class="reminder-link">mk体育</a>
+    </div>
+
+    <!-- 简明说明区：额外场景 + 功能特点 -->
+    <div class="grid-cards" style="margin: 2.2rem 0;">
+        <div class="card">
+            <div class="card-icon">📌</div>
+            <h3>实时比分流</h3>
+            <p>重点赛事提供文字直播与关键事件时间线，无需频繁刷新即可获取进球、红牌等节点。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>数据对比</h3>
+            <p>支持球队/球员基础数据横向对比，射门、控球率、犯规等指标以简易图表呈现。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">📰</div>
+            <h3>资讯摘要</h3>
+            <p>每日精选数条赛前分析或转会动态，标题直白，三段以内讲清背景，适合快速浏览。</p>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="section">
+        <div class="section-title">常见疑问摘要</div>
+        <div class="faq-summary">
+            <div class="faq-item">
+                <div class="faq-q">是否需要注册才能浏览内容？</div>
+                <div class="faq-a">大部分赛事数据与资讯可匿名访问。部分互动功能（如评论、收藏）需创建账号，注册流程约2分钟。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">移动端与桌面端数据同步吗？</div>
+                <div class="faq-a">登录同一账号后，收藏的联赛、关注球队与浏览历史会跨端同步。未登录状态下数据仅保存在本地。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">遇到无法加载的比赛直播怎么办？</div>
+                <div class="faq-a">优先检查网络连接；部分赛事可能受版权限制无法提供图文直播，此时会显示赛前数据或延迟更新。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">页面中的链接是否安全？</div>
+                <div class="faq-a">本站所有外链均经过基础筛查，但建议用户对第三方内容自行甄别。官方域名为 site-cn-mk.com 。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <a href="https://site-cn-mk.com">mk体育</a>
+        <a href="#">使用帮助</a>
+        <a href="#">隐私须知</a>
+        <a href="#">数据来源</a>
+        <a href="#">联系方式</a>
+    </div>
+    <div class="footer-note">
+        页面内容作为访问参考，实际功能以官网为准。建议定期关注官方公告。
+    </div>
+
+</div>
+
+</body>
+</html>

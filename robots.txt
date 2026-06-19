@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://willsonguq.github.io/site-cn-mk-com/sitemap.xml
